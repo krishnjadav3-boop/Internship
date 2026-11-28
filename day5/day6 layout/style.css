@@ -1,0 +1,168 @@
+
+/* ===== 1. Basic Styles ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #f1f5f9;
+}
+
+/* ===== 2. Header ===== */
+
+.header {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.header p {
+    margin: 0;
+}
+
+/* ===== 3. Main Container ===== */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* ===== 4. CSS Grid Layout ===== */
+
+.card-grid {
+    display: grid;
+
+    /* Automatically adjust columns */
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 25px;
+}
+
+/* ===== 5. Card Design ===== */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px #0000000a;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000015;
+}
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 10px;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.card p {
+    margin: 0;
+    color: #64748b;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: auto;
+
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+/* ===== 6. Footer ===== */
+
+.footer {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ===== 7. Responsive Design ===== */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 30px 15px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
