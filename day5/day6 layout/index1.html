@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Result Panel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Result Panel</h1>
+
+        <!-- Student Name -->
+        <div class="form-group">
+            <label for="studentName">Student Name:</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter student name"
+            >
+        </div>
+
+        <!-- Student Marks -->
+        <div class="form-group">
+            <label for="studentMarks">Student Marks:</label>
+            <input
+                type="number"
+                id="studentMarks"
+                placeholder="Enter marks (0-100)"
+                min="0"
+                max="100"
+            >
+        </div>
+
+        <!-- Add Student Button -->
+        <button id="addButton">Add Student</button>
+
+        <p id="message"></p>
+
+        <h2>Student Results</h2>
+
+        <!-- Results will appear here -->
+        <div id="studentList"></div>
+
+    </div>
+
+    <script>
+
+        // Variables
+        let studentName = "";
+        let marks = 0;
+
+        // Store all students
+        let students = [];
+
+        // Function to check result
+        function checkResult(marks) {
+            if (marks >= 40) {
+                return "Pass";
+            } else {
+                return "Fail";
+            }
+        }
+
+        // Function to display one student
+        function showStudent(name, marks, result) {
+
+            const studentList = document.getElementById("studentList");
+
+            const card = document.createElement("div");
+            card.className = "student-card";
+
+            const nameElement = document.createElement("p");
+            nameElement.textContent = "Name: " + name;
+
+            const marksElement = document.createElement("p");
+            marksElement.textContent = "Marks: " + marks;
+
+            const resultElement = document.createElement("p");
+            resultElement.textContent = "Result: " + result;
+
+            // Pass or Fail styling
+            if (result === "Pass") {
+                resultElement.className = "pass";
+            } else {
+                resultElement.className = "fail";
+            }
+
+            card.appendChild(nameElement);
+            card.appendChild(marksElement);
+            card.appendChild(resultElement);
+
+            studentList.appendChild(card);
+        }
+
+        // Function to display all students using a loop
+        function displayStudents() {
+
+            const studentList = document.getElementById("studentList");
+
+            studentList.innerHTML = "";
+
+            for (let i = 0; i < students.length; i++) {
+
+                showStudent(
+                    students[i].name,
+                    students[i].marks,
+                    students[i].result
+                );
+            }
+        }
+
+        // Add Student button click event
+        document.getElementById("addButton").addEventListener("click", function () {
+
+            // Read input values
+            studentName = document.getElementById("studentName").value.trim();
+
+            const marksInput = document.getElementById("studentMarks").value;
+
+            marks = Number(marksInput);
+
+            const message = document.getElementById("message");
+
+            // Validate student name
+            if (studentName === "") {
+                message.textContent = "Please enter student name.";
+                return;
+            }
+
+            // Validate marks
+            if (
+                marksInput === "" ||
+                !Number.isFinite(marks) ||
+                marks < 0 ||
+                marks > 100
+            ) {
+                message.textContent = "Please enter valid marks between 0 and 100.";
+                return;
+            }
+
+            // Check student result
+            const result = checkResult(marks);
+
+            // Add student to array
+            students.push({
+                name: studentName,
+                marks: marks,
+                result: result
+            });
+
+            // Display all students
+            displayStudents();
+
+            // Clear message and input fields
+            message.textContent = "";
+
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentMarks").value = "";
+
+        });
+
+    </script>
+
+</body>
+</html>
