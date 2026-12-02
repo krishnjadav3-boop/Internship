@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Inventory Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Product Inventory Management</h1>
+            <p>Manage your products easily</p>
+        </header>
+
+        <!-- Add Product Form -->
+        <section class="form-section">
+
+            <h2>Add New Product</h2>
+
+            <form id="productForm">
+
+                <input type="text" id="productName"
+                    placeholder="Product Name" required>
+
+                <input type="number" id="price"
+                    placeholder="Price" min="0.01"
+                    step="0.01" required>
+
+                <input type="number" id="quantity"
+                    placeholder="Quantity" min="0"
+                    step="1" required>
+
+                <input type="text" id="category"
+                    placeholder="Category" required>
+
+                <button type="submit">Add Product</button>
+
+            </form>
+
+        </section>
+
+        <!-- Summary -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Inventory Value</h3>
+                <p id="totalValue">₹0.00</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Low Stock Products</h3>
+                <p id="lowStockCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Product List -->
+        <section class="products-section">
+
+            <h2>Product List</h2>
+
+            <input type="text" id="searchInput"
+                placeholder="Search product by name...">
+
+            <div id="productNames"></div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- JavaScript added directly in HTML -->
+    <script>
+
+        // Product array
+        let products = [
+            {
+                id: 1,
+                name: "Laptop",
+                price: 45000,
+                quantity: 3,
+                category: "Electronics"
+            },
+            {
+                id: 2,
+                name: "Mouse",
+                price: 500,
+                quantity: 10,
+                category: "Accessories"
+            },
+            {
+                id: 3,
+                name: "Keyboard",
+                price: 1200,
+                quantity: 4,
+                category: "Accessories"
+            }
+        ];
+
+        let nextId = 4;
+
+        // HTML elements
+        const productForm = document.getElementById("productForm");
+        const productTable = document.getElementById("productTable");
+        const searchInput = document.getElementById("searchInput");
+
+
+        // Add Product
+        productForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("productName").value.trim();
+            const price = Number(document.getElementById("price").value);
+            const quantity = Number(document.getElementById("quantity").value);
+            const category = document.getElementById("category").value.trim();
+
+            if (
+                name === "" ||
+                category === "" ||
+                price <= 0 ||
+                quantity < 0 ||
+                !Number.isInteger(quantity)
+            ) {
+                alert("Please enter valid product details.");
+                return;
+            }
+
+            const newProduct = {
+                id: nextId++,
+                name: name,
+                price: price,
+                quantity: quantity,
+                category: category
+            };
+
+            // Add product using push()
+            products.push(newProduct);
+
+            productForm.reset();
+
+            displayProducts();
+        });
+
+
+        // Display Products
+        function displayProducts() {
+
+            const searchValue = searchInput.value.toLowerCase();
+
+            // Search using filter()
+            const filteredProducts = products.filter(function(product) {
+                return product.name.toLowerCase().includes(searchValue);
+            });
+
+            productTable.innerHTML = "";
+
+            // Display using forEach()
+            filteredProducts.forEach(function(product) {
+
+                const row = document.createElement("tr");
+
+                const status = product.quantity < 5
+                    ? "Low Stock"
+                    : "In Stock";
+
+                const statusClass = product.quantity < 5
+                    ? "low-stock"
+                    : "in-stock";
+
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>₹${product.price.toFixed(2)}</td>
+                    <td>${product.quantity}</td>
+                    <td>${product.category}</td>
+                    <td class="${statusClass}">${status}</td>
+                    <td>
+                        <button class="delete-btn"
+                            data-id="${product.id}">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                productTable.appendChild(row);
+            });
+
+
+            // Total products
+            document.getElementById("totalProducts").textContent =
+                products.length;
+
+
+            // Total inventory value
+            const totalValue = products.reduce(function(total, product) {
+                return total + (product.price * product.quantity);
+            }, 0);
+
+            document.getElementById("totalValue").textContent =
+                "₹" + totalValue.toFixed(2);
+
+
+            // Low stock products
+            const lowStockProducts = products.filter(function(product) {
+                return product.quantity < 5;
+            });
+
+            document.getElementById("lowStockCount").textContent =
+                lowStockProducts.length;
+
+
+            // Product names using map()
+            const productNames = products.map(function(product) {
+                return product.name;
+            });
+
+            document.getElementById("productNames").textContent =
+                "Product Names: " + productNames.join(", ");
+        }
+
+
+        // Delete Product using filter()
+        productTable.addEventListener("click", function(event) {
+
+            if (event.target.classList.contains("delete-btn")) {
+
+                const productId = Number(event.target.dataset.id);
+
+                products = products.filter(function(product) {
+                    return product.id !== productId;
+                });
+
+                displayProducts();
+            }
+        });
+
+
+        // Search Product
+        searchInput.addEventListener("input", function() {
+            displayProducts();
+        });
+
+
+        // Initial display
+        displayProducts();
+
+    </script>
+
+</body>
+</html>
